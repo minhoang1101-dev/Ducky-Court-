@@ -1,0 +1,56 @@
+<%@ page pageEncoding="UTF-8" %>
+<dialog class="modal" id="demo-dialog" aria-labelledby="demo-dialog-title">
+  <div class="modal-head">
+    <div>
+      <p class="eyebrow">DUCKY COURT</p>
+      <h2 id="demo-dialog-title">Một bản trải nghiệm dành cho bạn.</h2>
+    </div>
+    <button class="close-button" data-close-dialog aria-label="Đóng"><svg class="icon"><use href="#icon-close"/></svg></button>
+  </div>
+  <div class="modal-body">
+    <p class="muted">Khám phá hành trình từ chọn sân đến nhận vé. Dữ liệu mẫu chỉ được lưu trên trình duyệt này.</p>
+    <div class="info-note">Chưa kết nối backend Java, email hoặc ngân hàng. Không sử dụng mật khẩu và thông tin chuyển khoản thật.</div>
+    <dl class="demo-facts">
+      <div>
+        <dt>Sân và giá minh họa</dt>
+        <dd>4 sân · 60.000 đ / giờ · 06:00–21:00</dd>
+      </div>
+      <div>
+        <dt>Giữ sân</dt>
+        <dd>5 phút · đặt trước tối đa 7 ngày</dd>
+      </div>
+      <div>
+        <dt>Xác minh email mẫu</dt>
+        <dd>Mã 123456 · không gửi email thật</dd>
+      </div>
+      <div>
+        <dt>Nạp và rút tiền</dt>
+        <dd>Chỉ tạo yêu cầu mẫu; chưa có ngân hàng hoặc Admin xử lí.</dd>
+      </div>
+    </dl>
+    <button class="btn btn-primary btn-block" data-action="enable-demo">Bật bản trải nghiệm</button>
+    <section class="scene-picker" data-demo-tools hidden>
+      <label class="field-label" for="demo-scene">Xem một màn hình trong tài liệu</label>
+      <select class="field-input" id="demo-scene"><option value="">Chọn scene UI01–UI43</option></select>
+      <p class="field-help">Mỗi scene dùng một bộ dữ liệu mẫu riêng. Các thao tác thử của scene trước sẽ được thay thế.</p>
+      <button class="btn btn-ghost btn-block" data-action="confirm-reset">Khôi phục dữ liệu mẫu</button>
+      <button class="text-button" data-action="disable-demo">Rời bản trải nghiệm</button>
+    </section>
+  </div>
+</dialog>
+<dialog class="modal" id="reset-demo-dialog" aria-labelledby="reset-demo-title">
+  <div class="modal-head">
+    <div>
+      <p class="eyebrow">DUCKY COURT</p>
+      <h2 id="reset-demo-title">Khôi phục bản trải nghiệm?</h2>
+    </div>
+    <button class="close-button" data-close-dialog aria-label="Đóng"><svg class="icon"><use href="#icon-close"/></svg></button>
+  </div>
+  <div class="modal-body">
+    <p class="muted">Các lượt đặt và yêu cầu bạn vừa thử trên trình duyệt sẽ được thay bằng dữ liệu mẫu ban đầu.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-dialog>Giữ dữ liệu hiện tại</button>
+      <button class="btn btn-primary" data-action="reset-demo">Khôi phục</button>
+    </div>
+  </div>
+</dialog>

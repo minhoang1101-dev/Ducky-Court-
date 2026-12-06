@@ -1,0 +1,2 @@
+<%@ page pageEncoding="UTF-8" %>
+<div class="toast-stack" id="toast-stack" role="status" aria-live="polite" aria-atomic="false"></div>

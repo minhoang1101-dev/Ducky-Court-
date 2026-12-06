@@ -1,0 +1,111 @@
+<%@ page pageEncoding="UTF-8" %>
+<section class="surface booking-panel">
+  <h2 class="booking-panel-heading">
+    <span aria-hidden="true">
+      ▤
+    </span>
+    Lượt đặt sân của bạn
+  </h2>
+  <div class="booking-panel-empty" id="booking-selection-empty">
+    <div class="empty-court-art" aria-hidden="true">
+      <svg viewBox="0 0 90 105" fill="none">
+        <g stroke="currentColor" stroke-width="1">
+          <path d="M18 9h54v87H18zM18 52.5h54M24 9v87M66 9v87M18 21h54M18 84h54M45 9v12M45 84v12M24 38h42M24 67h42"/>
+        </g>
+      </svg>
+    </div>
+    <h3>
+      Một khung giờ dành cho bạn.
+    </h3>
+    <p class="muted">
+      Chọn ô trống trên lịch để bắt đầu đặt sân.
+    </p>
+  </div>
+  <form class="booking-selection-form" id="booking-selection-form" hidden>
+    <div class="selected-court-heading">
+      <span class="selected-court-icon" aria-hidden="true">
+        ▤
+      </span>
+      <div>
+        <h3 id="selected-court-name">
+        </h3>
+        <p id="selected-court-date" class="muted">
+        </p>
+      </div>
+    </div>
+    <label class="field">
+      <span class="field-label">
+        Người đặt sân
+      </span>
+      <input class="field-input" id="booking-full-name" autocomplete="name" readonly aria-label="Người đặt sân">
+    </label>
+    <div class="booking-select-row">
+      <label class="field">
+        <span class="field-label">
+          Giờ bắt đầu
+        </span>
+        <select class="field-input" id="booking-start-hour" aria-label="Giờ bắt đầu" name="startHour">
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">
+          Thời lượng
+        </span>
+        <select class="field-input" id="booking-duration" aria-label="Thời lượng" name="duration">
+        </select>
+      </label>
+    </div>
+    <dl class="booking-price-breakdown">
+      <div>
+        <dt>
+          Khung giờ chơi
+        </dt>
+        <dd id="booking-time-range">
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Đơn giá mỗi giờ
+        </dt>
+        <dd id="booking-unit-price">
+        </dd>
+      </div>
+      <div class="booking-price-total">
+        <dt>
+          Tổng thanh toán
+        </dt>
+        <dd id="booking-total">
+        </dd>
+      </div>
+    </dl>
+    <p class="error-note" data-form-error hidden role="alert">
+    </p>
+    <button class="btn btn-primary btn-block" type="submit" id="booking-hold-button">
+      Giữ sân trong 5 phút
+      <span aria-hidden="true">
+        →
+      </span>
+    </button>
+    <p class="booking-fine-print muted">
+      Chưa trừ tiền ở bước này.
+      <br>
+      Chỉ thanh toán khi bạn đã sẵn sàng.
+    </p>
+  </form>
+  <div class="booking-panel-wallet">
+    <div>
+      <span class="muted">
+        Số dư khả dụng
+      </span>
+      <strong id="booking-wallet-available">
+        —
+      </strong>
+    </div>
+    <button class="booking-wallet-link" type="button" data-action="booking-topup">
+      Nạp thêm vào ví
+      <span aria-hidden="true">
+        ↗
+      </span>
+    </button>
+  </div>
+</section>

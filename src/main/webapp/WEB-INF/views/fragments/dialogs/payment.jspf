@@ -1,0 +1,21 @@
+<%@ page pageEncoding="UTF-8" %>
+<dialog class="modal payment-modal" id="payment-dialog" aria-labelledby="payment-title">
+  <div class="modal-head">
+    <div>
+      <p class="eyebrow" id="payment-eyebrow">
+        DUCKY COURT
+      </p>
+      <h2 id="payment-title">
+        Còn một bước là ra sân.
+      </h2>
+    </div>
+    <button class="close-button" type="button" data-action="payment-close" aria-label="Đóng thanh toán">
+      ×
+    </button>
+  </div>
+  <div class="modal-body" id="payment-body">
+    <p class="muted">
+      Đang tải thông tin thanh toán…
+    </p>
+  </div>
+</dialog>

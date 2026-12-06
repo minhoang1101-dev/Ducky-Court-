@@ -1,0 +1,34 @@
+<%@ page pageEncoding="UTF-8" %>
+<footer class="site-footer container">
+  <a class="brand brand-small" data-route="home" href="${pageContext.request.contextPath}/home"><img src="${pageContext.request.contextPath}/assets/images/logo.svg" width="26" height="26" alt=""><span><strong>ducky</strong>court.</span></a>
+  <span>Một cuộc hẹn trên sân. Một ngày đáng nhớ.</span>
+  <button class="text-button" data-action="open-demo" hidden>Về bản trải nghiệm</button>
+</footer>
+<%@ include file="alerts.jspf" %>
+<%@ include file="dialogs/payment.jspf" %>
+<%@ include file="dialogs/ticket.jspf" %>
+<%@ include file="dialogs/topup.jspf" %>
+<%@ include file="dialogs/withdrawal.jspf" %>
+<%@ include file="dialogs/account.jspf" %>
+<%@ include file="dialogs/demo.jspf" %>
+<script src="${pageContext.request.contextPath}/assets/vendor/qrcode.js?v=${applicationScope.assetVersion}" defer></script>
+<% if (Boolean.TRUE.equals(application.getAttribute("demoEnabled"))) { %>
+<script src="${pageContext.request.contextPath}/assets/js/demo.js?v=${applicationScope.assetVersion}" defer></script>
+<% } %>
+<script src="${pageContext.request.contextPath}/assets/js/api.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/app.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/auth.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/schedule.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/booking.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/history.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/wallet.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/ticket.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/vendor/jsQR.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/admin/common.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/admin/check-in.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/admin/schedule.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/admin/topups.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/admin/withdrawals.js?v=${applicationScope.assetVersion}" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/admin/users.js?v=${applicationScope.assetVersion}" defer></script>
+</body>
+</html>

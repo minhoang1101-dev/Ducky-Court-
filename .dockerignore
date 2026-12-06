@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+!.env.example
+target/
+.runtime/
+.tools/
+.vscode/
+*.log
+AdminHash.java

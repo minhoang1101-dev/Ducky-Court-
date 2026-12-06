@@ -1,0 +1,19 @@
+<%@ page pageEncoding="UTF-8" %>
+<dialog class="modal wallet-modal" id="withdrawal-dialog" aria-labelledby="wallet-withdrawal-title">
+  <div class="modal-head">
+    <div><p class="eyebrow">Ducky Court</p><h2 id="wallet-withdrawal-title">Gửi yêu cầu rút tiền.</h2></div>
+    <button class="close-button" type="button" data-wallet-close="withdrawal-dialog" aria-label="Đóng hộp thoại rút tiền">×</button>
+  </div>
+  <div class="modal-body">
+    <form id="wallet-withdrawal-form" novalidate>
+      <p class="muted wallet-form-intro">Số dư khả dụng: <strong class="wallet-inline-amount" data-withdrawal-available>—</strong>. Khoản yêu cầu rút sẽ được khóa trong lúc chờ Admin xử lí.</p>
+      <label class="field"><span class="field-label">Số tiền rút (VND)</span><input class="field-input" name="amount" type="number" inputmode="numeric" min="1" step="1" placeholder="Nhập số tiền" autocomplete="off" required></label>
+      <label class="field"><span class="field-label">Ngân hàng nhận</span><select class="field-input" name="bankCode" aria-label="Ngân hàng nhận" required><option value="">Chọn ngân hàng</option><option value="VCB">Vietcombank</option><option value="BIDV">BIDV</option><option value="CTG">VietinBank</option><option value="TCB">Techcombank</option><option value="MB">MB Bank</option><option value="ACB">ACB</option><option value="VPB">VPBank</option><option value="TPB">TPBank</option><option value="STB">Sacombank</option><option value="VIB">VIB</option><option value="OTHER">Ngân hàng khác</option></select></label>
+      <label class="field"><span class="field-label">Số tài khoản</span><input class="field-input" name="accountNumber" type="text" inputmode="numeric" maxlength="34" placeholder="Ví dụ: 0123456789" autocomplete="off" required></label>
+      <label class="field"><span class="field-label">Tên người nhận</span><input class="field-input" name="accountName" type="text" maxlength="160" placeholder="Họ tên chủ tài khoản" autocomplete="name" required></label>
+      <p class="error-note form-error wallet-form-error" data-form-error data-wallet-error hidden role="alert"></p>
+      <p class="info-note wallet-form-note">ⓘ &nbsp; Dùng thông tin minh họa cho bản trải nghiệm. Yêu cầu này không thực hiện chuyển tiền thật.</p>
+      <button class="btn btn-primary btn-block" type="submit">Gửi yêu cầu rút <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+</dialog>

@@ -1,0 +1,11 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ include file="../fragments/header.jspf" %>
+<main class="page container admin-page" data-page="admin" data-admin="users">
+  <header class="page-heading"><p class="eyebrow">Quản trị Ducky Court</p><h1 class="page-title">Tài khoản và ví.</h1><p class="page-subtitle">Tìm tài khoản và điều chỉnh số dư có lý do. Mỗi thao tác đều được ghi vào lịch sử giao dịch.</p></header>
+  <%@ include file="navigation.jspf" %>
+  <form class="admin-toolbar" id="admin-users-search"><label class="field">Tìm tài khoản<input class="field-input" name="q" type="search" maxlength="150" placeholder="Họ tên, email hoặc số điện thoại"></label><button class="btn btn-primary" type="submit">Tìm kiếm</button></form>
+  <section class="surface admin-card"><div class="table-wrap" id="admin-users-results" aria-live="polite"><p class="muted">Đang tải tài khoản…</p></div></section>
+  <dialog class="modal" id="admin-wallet-dialog"><div class="modal-head"><h2>Chi tiết ví</h2><button class="close-button" type="button" data-close-dialog aria-label="Đóng">×</button></div><div class="modal-body" id="admin-wallet-details" aria-live="polite"></div></dialog>
+  <dialog class="modal" id="admin-adjust-dialog"><div class="modal-head"><h2>Điều chỉnh số dư</h2><button class="close-button" type="button" data-close-dialog aria-label="Đóng">×</button></div><form class="modal-body" id="admin-adjust-form"><p data-adjust-user></p><label class="field">Thao tác<select class="field-input" name="direction"><option value="1">Cộng tiền</option><option value="-1">Trừ tiền</option></select></label><label class="field">Số tiền (VND)<input class="field-input" name="amount" type="number" min="1" step="1" required></label><label class="field">Lý do<textarea class="field-input" name="reason" required maxlength="500" placeholder="Ghi rõ lý do điều chỉnh"></textarea></label><div class="modal-actions"><button class="btn btn-ghost" type="button" data-close-dialog>Quay lại</button><button class="btn btn-primary" type="submit">Lưu điều chỉnh</button></div><p class="error-note" data-form-error role="alert" hidden></p></form></dialog>
+</main>
+<%@ include file="../fragments/footer.jspf" %>

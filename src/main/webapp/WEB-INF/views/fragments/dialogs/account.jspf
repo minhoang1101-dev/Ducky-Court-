@@ -1,0 +1,15 @@
+<%@ page pageEncoding="UTF-8" %>
+<dialog class="modal account-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
+  <div class="modal-head">
+    <div>
+      <p class="eyebrow">TÀI KHOẢN CỦA BẠN</p>
+      <h2 id="account-dialog-title">Thông tin tài khoản.</h2>
+    </div>
+    <button class="close-button" data-close-dialog aria-label="Đóng"><svg class="icon"><use href="#icon-close"/></svg></button>
+  </div>
+  <div class="modal-body">
+    <span class="pill pill-paid" data-account-verified>Đã xác minh</span>
+    <dl class="account-details" data-account-details></dl>
+    <button class="btn btn-ghost btn-block" data-action="logout">Đăng xuất</button>
+  </div>
+</dialog>

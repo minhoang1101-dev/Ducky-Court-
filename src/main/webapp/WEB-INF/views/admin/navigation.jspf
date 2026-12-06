@@ -1,0 +1,10 @@
+<%@ page pageEncoding="UTF-8" %>
+<nav class="admin-nav" aria-label="Quản trị sân">
+  <a href="${pageContext.request.contextPath}/admin/check-in" data-admin-page="check-in">Kiểm tra vé</a>
+  <a href="${pageContext.request.contextPath}/admin/schedule" data-admin-page="schedule">Lịch sân</a>
+  <a href="${pageContext.request.contextPath}/admin/topups" data-admin-page="topups">Yêu cầu nạp</a>
+  <a href="${pageContext.request.contextPath}/admin/withdrawals" data-admin-page="withdrawals">Yêu cầu rút</a>
+  <a href="${pageContext.request.contextPath}/admin/users" data-admin-page="users">Tài khoản</a>
+</nav>
+<p class="error-note" data-admin-error role="alert" hidden></p>
+<p class="info-note" data-admin-notice role="status" hidden></p>

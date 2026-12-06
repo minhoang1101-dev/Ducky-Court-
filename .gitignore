@@ -1,0 +1,11 @@
+target/
+.tools/
+.runtime/
+.env
+.env.*
+!.env.example
+*.local.properties
+*.log
+.idea/
+.vscode/
+*.iml

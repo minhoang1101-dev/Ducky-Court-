@@ -1,0 +1,21 @@
+<%@ page pageEncoding="UTF-8" %>
+<dialog class="modal ticket-modal" id="ticket-dialog" aria-labelledby="ticket-title">
+  <div class="modal-head">
+    <div>
+      <p class="eyebrow">
+        HẸN BẠN TRÊN SÂN
+      </p>
+      <h2 id="ticket-title">
+        Vé của bạn đã sẵn sàng.
+      </h2>
+    </div>
+    <button class="close-button" type="button" data-action="ticket-close" aria-label="Đóng vé">
+      ×
+    </button>
+  </div>
+  <div class="modal-body ticket-modal-body" id="ticket-body">
+    <p class="muted">
+      Đang tải vé…
+    </p>
+  </div>
+</dialog>

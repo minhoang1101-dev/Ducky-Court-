@@ -1,0 +1,62 @@
+<%@ page pageEncoding="UTF-8" %>
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ducky Court — xem lịch sân cầu lông, chọn giờ chơi và quản lý lượt đặt của bạn.">
+    <meta name="ducky-base" content="${pageContext.request.contextPath}">
+    <meta name="csrf-token" content="${sessionScope.csrfToken}">
+    <meta name="ducky-demo-enabled" content="${applicationScope.demoEnabled}">
+    <title>Ducky Court</title>
+    <link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/assets/images/favicon.svg">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/common.css?v=${applicationScope.assetVersion}">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/user.css?v=${applicationScope.assetVersion}">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/responsive.css?v=${applicationScope.assetVersion}">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/admin.css?v=${applicationScope.assetVersion}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M20 8H5a2 2 0 0 1 0-4h13v4M5 8a2 2 0 0 1-2-2v13h17V8M16 12h5v4h-5z"/></symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 4h2m3 0h2m-7 3h2"/></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-5 8-8 9-3-1-8-5-8-9V6zM8 12l3 3 5-6"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="icon-court" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M7 3v18M17 3v18M4 12h16M4 8h16M4 16h16M12 3v5m0 8v5"/></symbol>
+    </svg>
+    <header class="site-header">
+      <div class="header-inner container">
+        <a class="brand" data-route="home" href="${pageContext.request.contextPath}/home" aria-label="Ducky Court, trang chủ">
+        <img src="${pageContext.request.contextPath}/assets/images/logo.svg" width="36" height="36" alt=""><span><strong>ducky</strong>court<span class="brand-dot">.</span></span>
+      </a>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a data-route="home" href="${pageContext.request.contextPath}/home">Trang chủ</a>
+          <a data-route="schedule" href="${pageContext.request.contextPath}/schedule">Đặt sân</a>
+          <a data-route="history" href="${pageContext.request.contextPath}/bookings/history">Lịch sử đặt sân</a>
+        </nav>
+        <div class="header-actions">
+          <button class="wallet-quick" data-action="open-wallet" hidden><svg class="icon"><use href="#icon-wallet"/></svg><span data-header-balance>—</span></button>
+          <a class="btn btn-primary btn-small" data-guest-login data-route="login" href="${pageContext.request.contextPath}/auth/login">Đăng nhập</a>
+          <div class="account-switch" data-account-switch hidden>
+            <button class="account-trigger" aria-expanded="false" aria-controls="account-menu" data-action="toggle-account"><span class="avatar" data-avatar>SV</span><span data-display-name>Ducky</span><svg class="icon chevron-down"><use href="#icon-chevron"/></svg></button>
+            <div class="account-menu" id="account-menu" hidden>
+              <p class="menu-email" data-session-email></p>
+              <a data-admin-link data-route="admin-check-in" href="${pageContext.request.contextPath}/admin/check-in" hidden>Quản trị sân</a>
+              <button data-action="open-account">Thông tin tài khoản</button>
+              <a data-route="wallet" href="${pageContext.request.contextPath}/wallet">Ví của tôi</a>
+              <button class="menu-logout" data-action="logout">Đăng xuất</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="pending-banner" data-held-banner hidden aria-live="polite">
+      <div class="container">
+        <span><svg class="icon"><use href="#icon-clock"/></svg><span data-held-text></span></span>
+        <button class="btn btn-small btn-ghost" data-action="continue-payment">Tiếp tục thanh toán</button>
+      </div>
+    </section>

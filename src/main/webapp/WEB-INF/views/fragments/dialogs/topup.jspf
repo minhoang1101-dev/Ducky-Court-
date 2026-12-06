@@ -1,0 +1,23 @@
+<%@ page pageEncoding="UTF-8" %>
+<dialog class="modal wallet-modal" id="topup-dialog" aria-labelledby="wallet-topup-title">
+  <div class="modal-head">
+    <div><p class="eyebrow" id="wallet-topup-code">Ducky Court</p><h2 id="wallet-topup-title">Thêm năng lượng cho ví.</h2></div>
+    <button class="close-button" type="button" data-wallet-close="topup-dialog" aria-label="Đóng hộp thoại nạp tiền">×</button>
+  </div>
+  <div class="modal-body">
+    <form id="wallet-topup-form" novalidate>
+      <p class="muted wallet-form-intro">Chọn số tiền muốn nạp. Số dư sẽ cập nhật sau khi Admin đối chiếu và xác nhận.</p>
+      <label class="field"><span class="field-label">Số tiền nạp (VND)</span><input class="field-input" id="wallet-topup-amount" name="amount" type="number" inputmode="numeric" min="1" step="1" value="200000" autocomplete="off" required></label>
+      <div class="wallet-quick-amounts" aria-label="Chọn nhanh số tiền nạp">
+        <button class="btn btn-ghost" type="button" data-topup-amount="100000">100.000 ₫</button>
+        <button class="btn btn-ghost is-selected" type="button" data-topup-amount="200000">200.000 ₫</button>
+        <button class="btn btn-ghost" type="button" data-topup-amount="500000">500.000 ₫</button>
+      </div>
+      <p class="info-note wallet-form-note">◷ &nbsp; Mỗi yêu cầu có hiệu lực 24 giờ. Bạn có thể tạo nhiều yêu cầu nạp tiền.</p>
+      <p class="error-note form-error wallet-form-error" data-form-error data-wallet-error hidden role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">Tạo yêu cầu nạp tiền <span aria-hidden="true">→</span></button>
+      <p class="wallet-demo-warning muted">Bản xem thử chưa kết nối ngân hàng.<br>Vui lòng không thực hiện chuyển khoản thật.</p>
+    </form>
+    <div id="wallet-topup-details" hidden aria-live="polite"></div>
+  </div>
+</dialog>
